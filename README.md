@@ -30,5 +30,9 @@ Repositori ini berisi artefak proyek akhir (UAS) mata kuliah **Sistem Basis Data
    ```bash
    mysql -u root
 2. Buat dan aktifkan database:
+   ``` bash
    CREATE DATABASE IF NOT EXISTS db_uas_202512027;
    USE db_uas_202512027;
+3. Import file dump:
+   ``` bash
+   SOURCE /path/ke/db_uas_202512027.sql;
