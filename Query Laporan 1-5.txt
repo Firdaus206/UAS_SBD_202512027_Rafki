@@ -1,0 +1,34 @@
+-- Q1
+SELECT ts.id_servis, p.nama, k.plat_nomor, m.nama AS mekanik, SUM(ds.subtotal) AS total
+FROM transaksi_servis ts
+JOIN kendaraan k ON ts.id_kendaraan = k.id_kendaraan
+JOIN pelanggan p ON k.id_pelanggan = p.id_pelanggan
+LEFT JOIN mekanik m ON ts.id_mekanik = m.id_mekanik
+JOIN detail_servis ds ON ts.id_servis = ds.id_servis
+GROUP BY ts.id_servis, p.nama, k.plat_nomor, m.nama
+ORDER BY ts.id_servis DESC;
+
+-- Q2
+SELECT m.nama, COUNT(DISTINCT ts.id_servis) AS jml, SUM(ds.subtotal) AS omzet
+FROM mekanik m
+JOIN transaksi_servis ts ON m.id_mekanik = ts.id_mekanik
+JOIN detail_servis ds ON ts.id_servis = ds.id_servis
+GROUP BY m.id_mekanik, m.nama
+HAVING SUM(ds.subtotal) >= 100000;
+
+-- Q3
+SELECT * FROM vw_item_terlaris ORDER BY terjual DESC;
+
+-- Q4
+SELECT kode_item, nama_item, stok FROM item_servis WHERE tipe='suku_cadang' AND stok<=10 ORDER BY stok ASC;
+
+-- Q5
+SELECT plat_nomor, total
+FROM (
+  SELECT k.plat_nomor, SUM(ds.subtotal) AS total
+  FROM kendaraan k
+  JOIN transaksi_servis ts ON k.id_kendaraan = ts.id_kendaraan
+  JOIN detail_servis ds ON ts.id_servis = ds.id_servis
+  GROUP BY k.id_kendaraan, k.plat_nomor
+) t
+WHERE total > (SELECT AVG(subtotal) FROM detail_servis);
