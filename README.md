@@ -36,3 +36,6 @@ Repositori ini berisi artefak proyek akhir (UAS) mata kuliah **Sistem Basis Data
 3. Import file dump:
    ``` bash
    SOURCE /path/ke/db_uas_202512027.sql;
+4. Link Youtube:
+   ``` bash
+   https://youtu.be/o3VEtGliHDI?si=Ac9_Ns8R35fQoKum
